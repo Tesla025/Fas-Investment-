@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no"><title>Fas Investment - Invest in Real Shops & Farmers</title>
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:Arial;background:#ffffff;color:#111;padding-bottom:80px}
+header{background:#0a7a42;color:#fff;padding:14px;text-align:center;position:sticky;top:0;z-index:10}
+header b{font-size:22px}header small{opacity:.9}
+.wrap{max-width:480px;margin:auto;padding:12px}.card{background:#fff;border:1px solid #ddd;border-radius:16px;padding:14px;margin:10px 0;box-shadow:0 2px 8px rgba(0,0,0,.05)}
+input,select{width:100%;padding:12px;border:1px solid #ccc;border-radius:10px;margin:6px 0;font-size:15px}
+.btn{width:100%;padding:13px;border:none;border-radius:12px;background:#0a7a42;color:#fff;font-weight:800;font-size:15px;margin:6px 0;cursor:pointer}
+.btn2{width:100%;padding:11px;border:1px solid #ddd;border-radius:12px;background:#f1f1f1;font-weight:800;margin:6px 0;cursor:pointer}
+.btnGold{background:linear-gradient(90deg,#f59e0b,#b45309)} .btnBlue{background:#2563eb}
+.hidden{display:none!important}.plan{border:2px solid #0a7a42;border-radius:16px;padding:12px;margin:10px 0}
+.plan.farm{border-color:#b45309}.badge{display:inline-block;background:#dcfce7;padding:4px 10px;border-radius:20px;font-size:12px;font-weight:800}
+.badge2{background:#fef3c7}.stat{display:flex;gap:8px}.stat div{flex:1;background:#f8fafc;border:1px solid #eee;border-radius:12px;padding:10px;text-align:center}
+small{color:#666}.topbar{display:flex;justify-content:space-between;align-items:center}
+.tabs{display:flex;gap:6px}.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid #ddd;background:#f1f1f1;font-weight:800}
+.tabs button.on{background:#0a7a42;color:#fff}.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:12px;z-index:99}
+.modal.show{display:flex}.modal .card{width:100%;max-width:400px}
+.risk{background:#fffbeb;border:1px solid #fde68a;border-radius:12px;padding:10px;font-size:12px}
+</style></head>
+<body>
+<header onclick="tap5()"><b>🌾 Fas Investment</b><br><small>Invest in Real Shops & Real Farmers</small></header>
+<div class="wrap">
+
+<!-- AUTH -->
+<div id="auth">
+<div class="card" style="text-align:center"><h2>Welcome to Fas Investment</h2><p>Your money dey work for real people. Shop keepers pay weekly. Farmers pay monthly / harvest.</p>
+<div class="risk">⚠️ <b>Important:</b> Profit na <b>expected, not guaranteed</b>. Business fit make profit or loss. Only invest money you fit afford to lose. Fas Investment no be bank.</div>
+</div>
+<div class="card"><div class="tabs"><button id="tL" class="on" onclick="sw('login')">Login</button><button id="tC" onclick="sw('create')">Create Account</button></div>
+<div id="fLogin"><input id="lName" placeholder="Full Name"><input id="lPin" placeholder="4-digit PIN" maxlength="4" inputmode="numeric"><button class="btn" onclick="login()">Login</button></div>
+<div id="fCreate" class="hidden"><input id="cName" placeholder="Full Name"><input id="cPhone" placeholder="Phone e.g. 0501234567"><input id="cPin" placeholder="Create 4-digit PIN" maxlength="4" inputmode="numeric"><input id="cPin2" placeholder="Confirm PIN" maxlength="4" inputmode="numeric"><input id="refIn" placeholder="Referral Code (optional)"><button class="btn btnGold" onclick="createAcc()">Create Account</button></div>
+<p id="authMsg" style="text-align:center;color:#dc2626"></p>
+<p style="text-align:center;font-size:12px">By creating account, you agree profit is not guaranteed.</p></div>
+<div class="card"><h3>🏪 Shop Keepers - Weekly</h3><p>Invest in shop owners. Dem buy goods, sell, you get profit <b>every week</b>.</p><span class="badge">Weekly Payout</span> <span class="badge">From GH₵ 100</span></div>
+<div class="card"><h3>🌾 Farmers - Monthly / Harvest</h3><p>Invest in farmers. Dem farm, harvest, you get profit <b>monthly or when harvest due</b>.</p><span class="badge badge2">Monthly / Harvest</span> <span class="badge">From GH₵ 200</span></div>
+</div>
+
+<!-- MAIN -->
+<div id="main" class="hidden">
+<div class="topbar"><b>👋 <span id="uName"></span></b><button onclick="logout()" style="padding:8px 12px;border-radius:10px;border:1px solid #ddd;background:#fff">Logout</button></div>
+<div class="card"><small>Wallet Balance</small><h1 style="margin:4px 0">GH₵ <span id="bal">0.00</span></h1><div class="stat"><div><b id="statInv">0</b><br><small>Investments</small></div><div><b>GH₵ <span id="statProfit">0.00</span></b><br><small>Total Profit</small></div><div><b id="statRef">0</b><br><small>Referrals</small></div></div>
+<div style="display:flex;gap:6px"><button class="btn" style="flex:1" onclick="showP('invest')">💰 Invest Now</button><button class="btn btnBlue" style="flex:1" onclick="showP('deposit')">➕ Deposit</button></div>
+<button class="btn2" onclick="showP('withdraw')">💸 Withdraw Profit / Capital</button></div>
+
+<div class="card"><div class="tabs"><button id="tabInvest" class="on" onclick="showP('invest')">Invest</button><button id="tabMy" onclick="showP('my')">My Investments</button><button id="tabDep" onclick="showP('deposit')">Deposit</button><button id="tabWd" onclick="showP('withdraw')">Withdraw</button><button id="tabRef" onclick="showP('ref')">Referral</button></div></div>
+
+<div id="p-invest">
+<div class="card"><h2>🏪 Shop Keepers - Weekly Profit</h2><p>Shops for Accra, Kumasi, Kasoa. Money used for goods. Profit shared weekly.</p>
+<div class="plan"><b>Shop Starter</b><br>GH₵ 100 - 499<br>Expected: <b>5% weekly</b><br><small>Payout: Every Monday • Duration: 12 weeks</small><br><button class="btn" onclick="openInvest('Shop Starter','Shop',100,499)">Invest in Shop Starter</button></div>
+<div class="plan"><b>Shop Growth</b><br>GH₵ 500 - 1999<br>Expected: <b>6% weekly</b><br><small>Payout: Every Monday • Duration: 12 weeks</small><br><button class="btn" onclick="openInvest('Shop Growth','Shop',500,1999)">Invest in Shop Growth</button></div>
+<div class="plan"><b>Shop Premium</b><br>GH₵ 2000 - 10000<br>Expected: <b>7% weekly</b><br><small>Payout: Every Monday • Duration: 16 weeks</small><br><button class="btn" onclick="openInvest('Shop Premium','Shop',2000,10000)">Invest in Shop Premium</button></div>
+</div>
+<div class="card"><h2>🌾 Farmers - Monthly / Harvest</h2><p>Maize, Cassava, Vegetables, Poultry farmers. Profit when harvest due.</p>
+<div class="plan farm"><b>Farm Starter</b><br>GH₵ 200 - 999<br>Expected: <b>10% per month</b><br><small>Payout: Monthly / Harvest • Duration: 4 months</small><br><button class="btn btnGold" onclick="openInvest('Farm Starter','Farm',200,999)">Invest in Farm Starter</button></div>
+<div class="plan farm"><b>Farm Growth</b><br>GH₵ 1000 - 4999<br>Expected: <b>12% per month</b><br><small>Payout: Monthly / Harvest • Duration: 5 months</small><br><button class="btn btnGold" onclick="openInvest('Farm Growth','Farm',1000,4999)">Invest in Farm Growth</button></div>
+<div class="plan farm"><b>Farm Premium - Harvest</b><br>GH₵ 5000 - 20000<br>Expected: <b>15% at Harvest</b><br><small>Payout: At Harvest • Duration: 6 months</small><br><button class="btn btnGold" onclick="openInvest('Farm Premium','Farm',5000,20000)">Invest in Farm Premium</button></div>
+</div>
+<div class="card risk">⚠️ Profit percentages na <b>expected target</b> from real shop / farm sales. E no be guaranteed. If shop no sell or farm spoil, profit fit reduce or delay. Admin go update you every week.</div>
+</div>
+
+<div id="p-my" class="hidden"><div class="card"><h3>📋 My Investments</h3><div id="myInv"></div></div><div class="card"><h3>💰 My Transactions</h3><div id="myTx"></div></div></div>
+
+<div id="p-deposit" class="hidden"><div class="card"><h3>➕ Deposit</h3><p>Send MoMo to:</p><h2 style="color:#0a7a42">0506488726</h2><p>Name: <b>Amponsah Derrick</b><br>Network: Telecel Cash</p><input id="depAmt" type="number" placeholder="Amount GH₵"><input id="depName" placeholder="Your MoMo Name"><input type="file" id="depFile" accept="image/*"><p id="depStatus" style="font-size:12px"></p><button class="btn" onclick="submitDep()">Submit Deposit + Proof</button><p style="font-size:12px">Admin go verify proof, then credit your wallet. Only Admin fit approve.</p></div></div>
+
+<div id="p-withdraw" class="hidden"><div class="card"><h3>💸 Withdraw</h3><input id="wdAmt" type="number" placeholder="Amount"><input id="wdNum" placeholder="MoMo Number 10 digits"><input id="wdName" placeholder="MoMo Name"><button class="btn" style="background:#dc2626" onclick="submitWd()">Request Withdrawal</button><div id="myWd"></div></div></div>
+
+<div id="p-ref" class="hidden"><div class="card"><h3>🎁 Referral - Earn GH₵ 5</h3><p>Invite friend, when dem invest first time, you get <b>GH₵ 5</b>.</p><p id="refLink" style="word-break:break-all;background:#f8fafc;padding:10px;border-radius:10px"></p><button class="btn2" onclick="copyRef()">📋 Copy Link</button><button class="btn btnGold" onclick="shareRef()">Share on WhatsApp</button><div id="refList"></div></div></div>
+
+</div>
+
+<!-- ADMIN -->
+<div id="adminMain" class="hidden">
+<h2>👑 Fas Admin</h2>
+<div class="card"><div class="stat"><div><b id="aCust">0</b><br><small>Customers</small></div><div><b>GH₵ <span id="aWallet">0</span></b><br><small>Wallets</small></div><div><b id="aPend">0</b><br><small>Pending</small></div></div>
+<div class="tabs"><button id="aT1" class="on" onclick="aTab('inv')">Investments</button><button onclick="aTab('dep')">Deposits</button><button onclick="aTab('wd')">Withdraw</button><button onclick="aTab('cust')">Customers</button></div></div>
+<div id="a-inv" class="card"><h3>Investments - Approve + Pay Profit</h3><div id="aInv"></div></div>
+<div id="a-dep" class="card hidden"><h3>Deposits</h3><div id="aDep"></div></div>
+<div id="a-wd" class="card hidden"><h3>Withdrawals</h3><div id="aWd"></div></div>
+<div id="a-cust" class="card hidden"><h3>Customers</h3><div id="aCustList"></div><hr><h3>Credit Wallet</h3><select id="crUser"></select><input id="crAmt" type="number" placeholder="Amount"><button class="btn" onclick="creditUser()">Credit</button></div>
+<button class="btn2" onclick="logout()">Logout Admin</button>
+</div>
+
+<div id="adminAuth" class="hidden"><div class="card"><h3>🔐 Admin Login</h3><input id="adminPass" placeholder="Admin Code" type="password"><button class="btn" onclick="adminLogin()">Login Admin</button><button class="btn2" onclick="backAuth()">Back</button></div></div>
+
+</div>
+<div id="invModal" class="modal"><div class="card"><h3 id="invTitle">Invest</h3><p id="invInfo"></p><input id="invAmt" type="number" placeholder="Amount GH₵"><p style="font-size:12px">Money go come from your wallet. Deposit first if balance low.</p><button class="btn" onclick="confirmInvest()">Confirm Investment</button><button class="btn2" onclick="closeModal()">Cancel</button></div></div>
+<script>
+let DB={};try{DB=JSON.parse(localStorage.getItem('fasDB')||'{}')}catch(e){DB={}}
+if(!DB.users)DB.users={};if(!DB.inv)DB.inv=[];if(!DB.dep)DB.dep=[];if(!DB.wd)DB.wd=[];if(!DB.refs)DB.refs=[];
+let cur=null,selPlan=null;
+function save(){localStorage.setItem('fasDB',JSON.stringify(DB))}
+function clean(n){return (n||'').trim().replace(/\s+/g,' ')}
+function sw(m){document.getElementById('tL').className=m=='login'?'on':'';document.getElementById('tC').className=m=='create'?'on':'';document.getElementById('fLogin').classList.toggle('hidden',m!='login');document.getElementById('fCreate').classList.toggle('hidden',m!='create')}
+function createAcc(){let n=clean(document.getElementById('cName').value),p=document.getElementById('cPin').value,p2=document.getElementById('cPin2').value,ph=document.getElementById('cPhone').value,ref=document.getElementById('refIn').value.trim();
+if(n.length<2)return alert('Enter full name');if(p.length!=4)return alert('4-digit PIN');if(p!=p2)return alert('PIN no match');
+let key=Object.keys(DB.users).find(k=>k.toLowerCase()==n.toLowerCase());if(key)return alert('Name already get account, Login');
+DB.users[n]={pin:p,phone:ph,balance:0,profit:0,ref:ref};save();cur=n;localStorage.setItem('fasSess',JSON.stringify({n:n,p:p}));showMain();alert('Welcome to Fas Investment, '+n)}
+function login(){let n=clean(document.getElementById('lName').value),p=document.getElementById('lPin').value;let key=Object.keys(DB.users).find(k=>k.toLowerCase()==n.toLowerCase());if(!key)return alert('No account, Create first');if(DB.users[key].pin!=p)return alert('Wrong PIN');if(DB.users[key].suspended)return alert('Suspended by Admin');cur=key;localStorage.setItem('fasSess',JSON.stringify({n:key,p:p}));showMain()}
+function showMain(){document.getElementById('auth').classList.add('hidden');document.getElementById('adminMain').classList.add('hidden');document.getElementById('main').classList.remove('hidden');document.getElementById('uName').innerText=cur;updateUI()}
+function updateUI(){let u=DB.users[cur];if(!u)return;document.getElementById('bal').innerText=u.balance.toFixed(2);document.getElementById('statProfit').innerText=(u.profit||0).toFixed(2);
+let my=DB.inv.filter(x=>x.user==cur);document.getElementById('statInv').innerText=my.length;
+let myRef=DB.refs.filter(x=>x.by==cur).length;document.getElementById('statRef').innerText=myRef;
+document.getElementById('myInv').innerHTML=my.length?my.map(x=>'<div style="padding:8px;border-bottom:1px solid #eee"><b>'+x.plan+'</b> - GH₵'+x.amt+'<br>'+x.type+' • <b>'+x.status+'</b><br>Expected: '+x.expected+' • Paid: GH₵'+(x.paid||0)+'<br><small>'+x.time+'</small></div>').join(''):'No investment yet. Tap Invest Now.';
+document.getElementById('myTx').innerHTML=(DB.dep.filter(x=>x.user==cur).map(x=>'<div>Deposit GH₵'+x.amt+' - '+x.status+'</div>').join('')||'');
+document.getElementById('myWd').innerHTML=DB.wd.filter(x=>x.user==cur).map(x=>'<div style="padding:6px;border-bottom:1px solid #eee">Withdraw GH₵'+x.amt+' - '+x.status+'</div>').join('')||'No withdrawals';
+document.getElementById('refLink').innerText=location.origin+location.pathname+'?ref='+encodeURIComponent(cur.replace(/\s+/g,''));document.getElementById('refList').innerHTML=DB.refs.filter(x=>x.by==cur).map(x=>'<div>+ GH₵5 from '+x.newUser+'</div>').join('')||'No referrals yet';
+let p=new URLSearchParams(location.search);if(p.get('ref'))document.getElementById('refIn').value=decodeURIComponent(p.get('ref'));
+}
+function showP(p){['invest','my','deposit','withdraw','ref'].forEach(x=>document.getElementById('p-'+x).classList.add('hidden'));document.getElementById('p-'+p).classList.remove('hidden');['tabInvest','tabMy','tabDep','tabWd','tabRef'].forEach(id=>document.getElementById(id).classList.remove('on'));let m={invest:'tabInvest',my:'tabMy',deposit:'tabDep',withdraw:'tabWd',ref:'tabRef'};document.getElementById(m[p]).classList.add('on');updateUI()}
+function openInvest(name,type,min,max){selPlan={name:name,type:type,min:min,max:max};document.getElementById('invTitle').innerText=name;document.getElementById('invInfo').innerText=type+' • Min GH₵'+min+' - Max GH₵'+max+' • Profit na expected, not guaranteed.';document.getElementById('invAmt').value=min;document.getElementById('invModal').classList.add('show')}
+function closeModal(){document.getElementById('invModal').classList.remove('show')}
+function confirmInvest(){let amt=parseFloat(document.getElementById('invAmt').value);if(!amt||amt<selPlan.min||amt>selPlan.max)return alert('Amount must be GH₵'+selPlan.min+' to '+selPlan.max);let u=DB.users[cur];if(u.balance<amt)return alert('Balance low! Deposit first.');u.balance-=amt;
+let exp=selPlan.type=='Shop'?'5-7% weekly':'10-15% monthly / harvest';
+DB.inv.unshift({id:Date.now(),user:cur,plan:selPlan.name,type:selPlan.type,amt:amt,expected:exp,status:'PENDING - Waiting Admin Approval',paid:0,time:new Date().toLocaleString()});save();closeModal();updateUI();alert('Investment submitted! Admin go approve am. You go see am for My Investments.');showP('my')}
+function submitDep(){let amt=parseFloat(document.getElementById('depAmt').value),name=document.getElementById('depName').value.trim();if(!amt||amt<10)return alert('Min GH₵10');if(!name)return alert('Enter MoMo Name');DB.dep.unshift({id:Date.now(),user:cur,amt:amt,name:name,status:'PENDING',time:new Date().toLocaleString()});save();document.getElementById('depStatus').innerText='✅ Submitted! Admin go verify and credit you.';alert('Deposit submitted!')}
+function submitWd(){let amt=parseFloat(document.getElementById('wdAmt').value),num=document.getElementById('wdNum').value.trim(),name=document.getElementById('wdName').value.trim();if(!amt||amt<10)return alert('Min GH₵10');if(num.length!=10)return alert('10-digit MoMo');let u=DB.users[cur];if(u.balance<amt)return alert('Balance low');u.balance-=amt;DB.wd.unshift({id:Date.now(),user:cur,amt:amt,num:num,name:name,status:'PENDING',time:new Date().toLocaleString()});save();updateUI();alert('Withdrawal requested! Admin go send am.')}
+function copyRef(){navigator.clipboard.writeText(document.getElementById('refLink').innerText).then(()=>alert('Copied!'))}
+function shareRef(){window.open('https://wa.me/?text='+encodeURIComponent('Join Fas Investment! Invest in real shops & farmers. '+document.getElementById('refLink').innerText),'_blank')}
+function logout(){localStorage.removeItem('fasSess');location.reload()}
+let taps=0,timer=null;function tap5(){taps++;clearTimeout(timer);timer=setTimeout(()=>taps=0,2000);if(taps>=5){taps=0;document.getElementById('auth').classList.add('hidden');document.getElementById('main').classList.add('hidden');document.getElementById('adminAuth').classList.remove('hidden')}}
+function backAuth(){document.getElementById('adminAuth').classList.add('hidden');document.getElementById('auth').classList.remove('hidden')}
+function adminLogin(){if(document.getElementById('adminPass').value.trim().toUpperCase()!=='FAS123')return alert('Wrong code');document.getElementById('adminAuth').classList.add('hidden');document.getElementById('adminMain').classList.remove('hidden');buildAdmin()}
+function aTab(t){['inv','dep','wd','cust'].forEach(x=>document.getElementById('a-'+x).classList.add('hidden'));document.getElementById('a-'+t).classList.remove('hidden');buildAdmin()}
+function buildAdmin(){let names=Object.keys(DB.users);document.getElementById('aCust').innerText=names.length;document.getElementById('aWallet').innerText=Object.values(DB.users).reduce((a,u)=>a+u.balance,0).toFixed(2);document.getElementById('aPend').innerText=DB.inv.filter(x=>x.status.includes('PENDING')).length;
+document.getElementById('aInv').innerHTML=DB.inv.map(x=>'<div style="padding:8px;border-bottom:1px solid #eee"><b>'+x.user+'</b> - '+x.plan+' GH₵'+x.amt+'<br>Status: '+x.status+' | Paid: GH₵'+(x.paid||0)+'<br><button onclick="approveInv('+x.id+')">✅ Approve</button> <button onclick="payProfit('+x.id+')">💰 Pay Profit</button> <button onclick="completeInv('+x.id+')">🏁 Complete + Return Capital</button></div>').join('')||'No investments';
+document.getElementById('aDep').innerHTML=DB.dep.map(x=>'<div><b>'+x.user+'</b> GH₵'+x.amt+' - '+x.status+' <button onclick="approveDep('+x.id+')">✅ Credit</button> <button onclick="rejectDep('+x.id+')">❌ Reject</button></div>').join('')||'No deposits';
+document.getElementById('aWd').innerHTML=DB.wd.map(x=>'<div><b>'+x.user+'</b> GH₵'+x.amt+' to '+x.name+' '+x.num+' - '+x.status+' <button onclick="approveWd('+x.id+')">✅ Sent</button> <button onclick="rejectWd('+x.id+')">❌ Reject + Refund</button></div>').join('')||'No withdrawals';
+document.getElementById('aCustList').innerHTML=names.map(n=>'<div><b>'+n+'</b> - GH₵'+DB.users[n].balance.toFixed(2)+' | Profit GH₵'+(DB.users[n].profit||0).toFixed(2)+'</div>').join('');
+document.getElementById('crUser').innerHTML=names.map(n=>'<option>'+n+'</option>').join('')}
+function approveInv(id){let x=DB.inv.find(v=>v.id==id);if(!x)return;x.status='ACTIVE - Earning';let u=DB.users[x.user];if(u&&u.ref){let refUser=Object.keys(DB.users).find(k=>k.replace(/\s+/g,'')==u.ref);if(refUser&&!DB.refs.find(r=>r.newUser==x.user)){DB.users[refUser].balance+=5;DB.refs.push({by:refUser,newUser:x.user})}}save();buildAdmin();alert('Approved!')}
+function payProfit(id){let x=DB.inv.find(v=>v.id==id);let amt=parseFloat(prompt('How much profit to pay for '+x.user+'? GH₵','50'));if(!amt)return;x.paid=(x.paid||0)+amt;DB.users[x.user].balance+=amt;DB.users[x.user].profit=(DB.users[x.user].profit||0)+amt;x.status='ACTIVE - Profit Paid GH₵'+x.paid;save();buildAdmin();alert('Profit GH₵'+amt+' paid to '+x.user)}
+function completeInv(id){let x=DB.inv.find(v=>v.id==id);if(!confirm('Return capital GH₵'+x.amt+' to '+x.user+' and close?'))return;DB.users[x.user].balance+=x.amt;x.status='COMPLETED - Capital Returned';save();buildAdmin()}
+function approveDep(id){let x=DB.dep.find(v=>v.id==id);x.status='CREDITED';DB.users[x.user].balance+=x.amt;save();buildAdmin()}
+function rejectDep(id){let x=DB.dep.find(v=>v.id==id);x.status='REJECTED';save();buildAdmin()}
+function approveWd(id){let x=DB.wd.find(v=>v.id==id);x.status='SENT';save();buildAdmin()}
+function rejectWd(id){let x=DB.wd.find(v=>v.id==id);x.status='REJECTED';DB.users[x.user].balance+=x.amt;save();buildAdmin()}
+function creditUser(){let u=document.getElementById('crUser').value,amt=parseFloat(document.getElementById('crAmt').value);if(!amt)return;DB.users[u].balance+=amt;save();buildAdmin();alert('Credited '+u)}
+try{let s=JSON.parse(localStorage.getItem('fasSess')||'null');if(s&&DB.users[s.n]&&DB.users[s.n].pin==s.p){cur=s.n;showMain()}}catch(e){}
+</script></body></html>
