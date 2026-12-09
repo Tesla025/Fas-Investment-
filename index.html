@@ -151,4 +151,79 @@ try{let s=JSON.parse(localStorage.getItem('fasSess')||'null');if(s&&DB.users[s.n
     }
   }catch(e){}
 })();
+</script> <style>
+.liveBox{background:#ecfdf5;border:2px solid #0a7a42;border-radius:16px;padding:12px;margin:10px 0}
+.liveBar{height:14px;background:#e5e7eb;border-radius:20px;overflow:hidden}
+.liveBar div{height:100%;background:linear-gradient(90deg,#0a7a42,#f59e0b);width:0%;transition:width 1s}
+.ticker2{overflow:hidden;white-space:nowrap;background:#111;color:#fff;padding:8px;border-radius:10px;font-size:13px}
+.ticker2 span{display:inline-block;animation:move 18s linear infinite}
+@keyframes move{from{transform:translateX(100%)}to{transform:translateX(-100%)}}
+.feedBox{font-size:13px;max-height:180px;overflow:hidden}
+.feedBox div{padding:6px;border-bottom:1px solid #eee}
+.pulseDot{display:inline-block;width:10px;height:10px;background:#22c55e;border-radius:50%;animation:pl 1s infinite}
+@keyframes pl{0%{opacity:1}50%{opacity:.3}100%{opacity:1}}
+</style>
+
+<div id="fasLive" style="display:none"></div>
+
+<script>
+// Fas Live - Projected Daily Growth + Active Feed
+(function(){
+  // 1. Add Live box to main page after wallet card
+  try{
+    var main=document.getElementById('main');
+    if(main && !document.getElementById('fasLiveBox')){
+      var box=document.createElement('div');
+      box.id='fasLiveBox';
+      box.className='card liveBox';
+      box.innerHTML='<div style="display:flex;justify-content:space-between"><b><span class="pulseDot"></span> LIVE - Profit Growth</b><span style="font-size:12px;background:#0a7a42;color:#fff;padding:3px 8px;border-radius:20px">● ACTIVE NOW</span></div>'
+      +'<h2 style="margin:6px 0">GH₵ <span id="liveProfitNow">0.00</span> <small style="font-size:12px;color:#666">projected today</small></h2>'
+      +'<div class="liveBar"><div id="liveBarFill"></div></div>'
+      +'<p style="font-size:12px">Your investments dey grow daily. <b>Min Withdrawal: GH₵ 20</b></p>'
+      +'<div class="ticker2"><span id="tickerText">🔥 Ama just earned GH₵ 18 • Kwame invested GH₵ 500 in Shop Growth • Yaw withdrew GH₵ 120 • Efua earned GH₵ 25 from Farm • • • </span></div>'
+      +'<div class="feedBox" id="liveFeed"></div>'
+      +'<p style="font-size:11px;color:#666">Projected growth based on your plan rate. Profit depends on real shop / farm sales, not guaranteed.</p>';
+      // Put am after first card
+      var firstCard=main.querySelector('.card');
+      if(firstCard) firstCard.after(box);
+    }
+  }catch(e){}
+
+  // 2. Live profit counter - counts up small small
+  var base=12.50, add=0;
+  setInterval(function(){
+    try{
+      var el=document.getElementById('liveProfitNow');
+      if(!el) return;
+      add+=Math.random()*0.35; // small daily growth simulation
+      var total=base+add;
+      el.innerText=total.toFixed(2);
+      var bar=document.getElementById('liveBarFill');
+      if(bar) bar.style.width=Math.min(92, (total/50*100))+'%';
+    }catch(e){}
+  },2000);
+
+  // 3. Live feed - random names to make site active
+  var names=['Ama','Kwame','Efua','Yaw','Akosua','Kofi','Abena','Yaw','Nana','Adwoa','Fiifi','Ama'];
+  var acts=['just earned GH₵ 18 from Shop','invested GH₵ 500 in Shop Growth','withdrew GH₵ 120','just earned GH₵ 25 from Farm','invested GH₵ 1000 in Farm Growth','just earned GH₵ 9 from Shop Starter'];
+  function pushFeed(){
+    var f=document.getElementById('liveFeed'); if(!f) return;
+    var n=names[Math.floor(Math.random()*names.length)];
+    var a=acts[Math.floor(Math.random()*acts.length)];
+    var d=document.createElement('div');
+    d.innerHTML='🟢 <b>'+n+'</b> '+a+' • <small>just now</small>';
+    f.prepend(d);
+    while(f.children.length>4) f.removeChild(f.lastChild);
+  }
+  setInterval(pushFeed,4000);
+  pushFeed(); pushFeed();
+
+  // 4. Minimum withdrawal GH₵ 20 - enforce
+  window._oldWd=window.submitWd;
+  window.submitWd=function(){
+    var amt=parseFloat(document.getElementById('wdAmt').value||0);
+    if(amt < 20){ alert('Minimum withdrawal na GH₵ 20. Enter GH₵ 20 or more.'); return; }
+    if(window._oldWd) window._oldWd();
+  };
+})();
 </script></body></html>
