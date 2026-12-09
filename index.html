@@ -137,4 +137,18 @@ function approveWd(id){let x=DB.wd.find(v=>v.id==id);x.status='SENT';save();buil
 function rejectWd(id){let x=DB.wd.find(v=>v.id==id);x.status='REJECTED';DB.users[x.user].balance+=x.amt;save();buildAdmin()}
 function creditUser(){let u=document.getElementById('crUser').value,amt=parseFloat(document.getElementById('crAmt').value);if(!amt)return;DB.users[u].balance+=amt;save();buildAdmin();alert('Credited '+u)}
 try{let s=JSON.parse(localStorage.getItem('fasSess')||'null');if(s&&DB.users[s.n]&&DB.users[s.n].pin==s.p){cur=s.n;showMain()}}catch(e){}
+</script><script>
+// Fas Admin Direct Link - ?admin
+(function(){
+  try{
+    if(location.search.includes('admin')){
+      setTimeout(function(){
+        document.getElementById('auth').classList.add('hidden');
+        document.getElementById('main').classList.add('hidden');
+        var a=document.getElementById('adminAuth');
+        if(a) a.classList.remove('hidden');
+      },500);
+    }
+  }catch(e){}
+})();
 </script></body></html>
